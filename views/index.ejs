@@ -1,0 +1,54 @@
+<%- include("partials/header") %>
+
+<div class="site-intro">
+  <h2>
+    Books I've Read
+  </h2>
+  <p>
+    Welcome to my reading log 📖 — a collection of books I’ve read with short summaries and detailed notes. 
+    I’ll keep adding more as I go, so check back anytime to see what’s new.
+  </p>
+</div>
+
+
+<hr>
+
+<div class="sorting">
+  <form method="GET" action="/">
+    <select name="sort" id="sort" onchange="this.form.submit()">
+      <option value="recency" <%= sort === 'recency' ? 'selected' : '' %>>Most Recent</option>
+      <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Rating</option>
+      <option value="title" <%= sort === 'title' ? 'selected' : '' %>>Title</option>
+    </select>
+  </form>
+</div>
+
+<% if(books){ %>
+  <% books.forEach(book => { %>
+  <div class="book">
+    <img src="<%= book.cover_url %>" alt="<%= book.title %>-cover">
+    <div class="book-text">
+      <h3 class="book-title"> <%= book.title %> </h3>
+      <h4 class="book-author"> <%= book.author %> </h4>
+      <div>
+        <p class="read-date"> Read Date: <%= book.date_read %> </p>
+        <p class="book-rating"> Rating: <%= book.rating %>/10 ⭐</p>
+      </div>
+      <p class="book-review"> <%= book.notes %> </p>
+    </div>
+    <div class="book-buttons">
+      <form action="/delete/<%= book.id %>" method="POST" onsubmit="return confirm('Delete this book?');">
+        <button type="submit" class="btn delete">Delete Book</button>
+      </form>
+      <form action="/edit/<%= book.id %>" method="GET">
+        <button type="submit" class="btn delete">Update Book</button>
+      </form>
+    </div>
+  </div>
+  <% }); %>
+<% } else{ %>
+  <h3 class="no-books"> No Books Added!</h3>
+  <button> Add Book </button>
+  <% } %>
+
+<%- include("partials/footer") %>

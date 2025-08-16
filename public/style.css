@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+:root {
+  --background: #FBF9F1;
+  --primary: #AAD7D9;
+  --secondary: #035c6a;
+  --text: #2e2e2e;
+  --headings: rgb(104, 182, 194);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: "lora", sans-serif;
+}
+
+h1, h2, h3, h4 {
+  color: var(--secondary);
+  font-family: "playfair display", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  padding: 2rem 0;
+  max-width: 50rem;
+  margin: 0 auto;
+  min-height: 80vh;
+}
+
+.book-buttons {
+  margin: 0.2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+button {
+  font-size: 1.2rem;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 2rem;
+  background-color: var(--secondary);
+  color: var(--background);
+  transition: 0.3s ease;
+  font-weight: 600;
+}
+button:hover {
+  background-color: var(--primary);
+  color: var(--secondary);
+  transform: scale(1.03);
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--primary);
+  padding: 1rem 2rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 2rem;
+  margin-right: 2rem;
+}
+
+nav li {
+  list-style: none;
+}
+
+.nav-links {
+  color: var(--secondary);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  background-color: var(--primary);
+  color: var(--secondary);
+  font-weight: bold;
+  padding: 1rem;
+}
+/* Index */
+.site-intro h2 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-intro p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.75rem;
+}
+
+hr {
+  border: none;
+  height: 0.2rem;
+  background-color: var(--primary);
+}
+
+.sorting {
+  margin-top: 0.8rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sorting select {
+  color: var(--secondary);
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: none;
+  background-color: transparent;
+}
+
+.book {
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.book img{
+  height: 20rem;
+  float: left;
+  margin-right: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.book-text > *{
+  font-size: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.book-title {
+  font-size: 2rem;
+}
+
+.book-author {
+  font-size: 1.5rem;
+  color: var(--headings);
+}
+/* Add Page */
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.book-h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.book-form label {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.book-form input, .book-form textarea {
+  padding: 0.8rem;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 0.8rem;
+  transition: box-shadow 0.2s ease-in-out;
+}
+
+.book-form input:focus, .book-form textarea:focus {
+  box-shadow: 0 4px 10px var(--secondary),
+              0 0 0 2px var(--secondary);
+}
+
+/* Burger Menu*/
+.burger-menu {  
+  display: none;
+  width: 30px;
+  height: 22px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.burger-menu span {
+  display: none;
+  height: 3px;
+  background: var(--secondary);
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+@media(max-width:768px) {
+  html {
+    font-size: 13px;
+  }
+  .container {
+    padding: 2rem;
+  }
+  .burger-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .burger-menu span {
+    display: block;
+  }
+  nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 20rem;
+    background: var(--background);
+    transition: right 0.3s ease;
+  }
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .nav-links {
+    margin: 1.5rem 0;
+    font-size: 2rem;
+  }
+  /* Active (menu open) */
+  nav.active {
+    right: 0;
+  }
+  /* Animate burger into X */
+  .burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .burger-menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+};
